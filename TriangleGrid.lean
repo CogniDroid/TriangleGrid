@@ -5,3 +5,5 @@ import TriangleGrid.Combinators
 import TriangleGrid.CubeGrid
 import TriangleGrid.Charge
 import TriangleGrid.TwinField
+import TriangleGrid.Cone
+import TriangleGrid.Views
