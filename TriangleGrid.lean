@@ -7,3 +7,4 @@ import TriangleGrid.Charge
 import TriangleGrid.TwinField
 import TriangleGrid.Cone
 import TriangleGrid.Views
+import TriangleGrid.Contraction
