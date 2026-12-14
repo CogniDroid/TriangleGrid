@@ -1,3 +1,5 @@
+import TriangleGrid.Views
+
 /-!
 # Reuse toward neighbours
 
@@ -96,6 +98,61 @@ theorem ctx_across_disjoint :
 theorem ctx_beside_share :
     ∀ e : Fin 4,
       (([0, 1, 2, 3] : List (Fin 4)).filter fun p => inCtx e p && inCtx (e + 1) p).length = 1 := by
+  decide
+
+/-! ## Mirror and shadow of a context
+
+A reflection keeps context `e` when it maps the context onto itself (its mirror),
+and sends it to `e'` when it maps it onto `e'`. Of the three reflections of
+`Views` (cs, ps, ns), exactly one keeps each context and the other two send it
+across; none sends it beside. Only the turn h (`+ 1`) reaches a neighbour.
+-/
+
+def all4 : List (Fin 4) := [0, 1, 2, 3]
+
+/-- `f` maps context `e` onto context `e'`. -/
+def sendsB (f : Fin 4 → Fin 4) (e e' : Fin 4) : Bool :=
+  all4.all fun p => inCtx e' (f p) == inCtx e p
+
+/-- `f` maps context `e` onto itself. -/
+def keepsB (f : Fin 4 → Fin 4) (e : Fin 4) : Bool := sendsB f e e
+
+/-- The finite and infinite contexts are kept by the swap within a side, the
+other two by the polarity swap. -/
+theorem ctx_mirror :
+    keepsB Views.cs 0 = true ∧ keepsB Views.cs 2 = true ∧
+    keepsB Views.ps 1 = true ∧ keepsB Views.ps 3 = true := by
+  decide
+
+/-- Exactly one reflection keeps each context. -/
+theorem ctx_one_mirror :
+    ∀ e : Fin 4, ([keepsB Views.cs e, keepsB Views.ps e, keepsB Views.ns e].count true) = 1 := by
+  decide
+
+/-- Each reflection either keeps a context or sends it across. -/
+theorem ctx_keep_or_across :
+    ∀ e : Fin 4,
+      (keepsB Views.cs e || sendsB Views.cs e (e + 2)) = true ∧
+      (keepsB Views.ps e || sendsB Views.ps e (e + 2)) = true ∧
+      (keepsB Views.ns e || sendsB Views.ns e (e + 2)) = true := by
+  decide
+
+/-- So the shadow, the context across, is reached by two reflections. -/
+theorem ctx_two_shadows :
+    ∀ e : Fin 4,
+      ([sendsB Views.cs e (e + 2), sendsB Views.ps e (e + 2), sendsB Views.ns e (e + 2)].count true) = 2 := by
+  decide
+
+/-- No reflection sends a context beside it. -/
+theorem ctx_no_mirror_beside :
+    ∀ e : Fin 4,
+      (sendsB Views.cs e (e + 1) || sendsB Views.cs e (e + 3) ||
+       sendsB Views.ps e (e + 1) || sendsB Views.ps e (e + 3) ||
+       sendsB Views.ns e (e + 1) || sendsB Views.ns e (e + 3)) = false := by
+  decide
+
+/-- The turn h reaches the context beside. -/
+theorem ctx_turn_beside : ∀ e : Fin 4, sendsB (· + 1) e (e + 1) = true := by
   decide
 
 end Contraction
