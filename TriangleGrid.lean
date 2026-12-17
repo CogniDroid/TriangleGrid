@@ -8,3 +8,4 @@ import TriangleGrid.TwinField
 import TriangleGrid.Cone
 import TriangleGrid.Views
 import TriangleGrid.Contraction
+import TriangleGrid.PyramidSplit
