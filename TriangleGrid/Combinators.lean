@@ -24,7 +24,7 @@ Proved below, by checking all `4 ^ 4` maps:
 * every map that keeps it is undone by doing it twice;
 * so no symmetry done twice gives the star: the duality has no half-step.
 
-The computer check in *Self-Duality and Half-Duality*, section 17, works
+The computer check in *The Triangle Grid: Mirrors, Flips and Half-Turns*, section 2, works
 with the full rules, ports included: there are 16 symmetries, four of them
 quarter-turns, and each quarter-turn done twice exchanges the auxiliary
 ports of every cell, a mirror, never the star. That finer count is not

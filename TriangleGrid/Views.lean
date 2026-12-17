@@ -1,7 +1,7 @@
 /-!
 # Four views, three readings
 
-The four positions of *Self-Duality and Half-Duality* (section 10) as `Fin 4`, in the
+The four positions of *Self-Duality and Half-Duality* (section 9) as `Fin 4`, in the
 order of h: `0 = A⁺`, `1 = A⁻`, `2 = ∼A⁻`, `3 = ∼A⁺`. One step of h is `+ 1`;
 negation is two steps, `+ 2`.
 

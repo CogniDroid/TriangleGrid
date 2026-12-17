@@ -1,6 +1,6 @@
 # TriangleGrid
 
-These are my proofs in [Lean 4](https://lean-lang.org) for my documents on half-duality.
+These are my proofs in [Lean 4](https://lean-lang.org) for my documents on half-duality, most of them for *The Triangle Grid: Mirrors, Flips and Half-Turns*.
 
 The documents ask whether negation has a half: a step that, done twice, gives negation. Here I look at that question in pictures. I put signs on the corners of triangles, in a flat field, on pyramids, cubes and cones, and ask which turns of a figure flip every sign, and whether some turn can be half of such a flip. Beside that, the four positions of a thing as a ring: the three ways to swap them, how a point of view meets its neighbours, and how contexts sit on the ring.
 
