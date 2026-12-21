@@ -23,6 +23,15 @@ triangle rule of the document, nothing more.
 * `never_three`: the three axes never all occur.
 * `layered`: so for one axis, every edge inside the layers across it joins opposite signs.
 * `flipped_by_shift`: hence one plain shift flips every sign.
+
+## Known before
+
+The result itself is established: these are the ground states of the nearest-neighbour
+Ising antiferromagnet on the face-centred cubic lattice (two up, two down on every
+tetrahedron), known to be stacks of antiferromagnetic layers across one axis since
+A. Danielian, Phys. Rev. Lett. 6, 670 (1961), doi:10.1103/PhysRevLett.6.670; see also
+Danielian, Phys. Rev. 133, A1344 (1964), and R. Stübel and W. Janke, arXiv:1810.05006
+(2018) for the count `3 · 2^(2L) - 6`. This file gives a machine-checked proof.
 -/
 
 namespace Layered
